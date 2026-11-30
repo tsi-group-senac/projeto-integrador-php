@@ -10,9 +10,9 @@ Documento de identidade do grupo e da proposta Destyn Trips (Atividade 01 / entr
 
 | Nome | GitHub | Responsabilidade |
 | --- | --- | --- |
-| Thiago Barbosa | [tjbarbosadev](https://github.com/tjbarbosadev) | Spec-driven lead, backend, banco, integração, commits |
-| Arthur Inacio | [arthurinacio011](https://github.com/arthurinacio011) | Design / Figma, identidade visual, revisão de UI |
-| Pedro Gomes | [pedrogomes3020-sketch](https://github.com/pedrogomes3020-sketch) | Requisitos, documentação, apresentação |
+| Thiago José Barbosa | [tjbarbosadev](https://github.com/tjbarbosadev) | Spec-driven lead, backend, banco, integração, commits |
+| Arthur Inácio Beltrão | [arthurinacio011](https://github.com/arthurinacio011) | Design / Figma, identidade visual, revisão de UI |
+| Pedro Henrique Gomes da Silva | [pedrogomes3020-sketch](https://github.com/pedrogomes3020-sketch) | Requisitos, documentação, apresentação |
 
 > Processo: PRD → TechSpec → Tasks → código. Commits centralizados em `tjbarbosadev` por acordo pedagógico (spec-driven).
 

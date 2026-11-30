@@ -30,9 +30,9 @@ PHP 8 · MySQL · Tailwind CSS · Docker / XAMPP · GitHub
 https://github.com/tsi-group-senac/projeto-integrador-php
 
 👥 Equipe
-• Thiago Barbosa — https://github.com/tjbarbosadev
-• Arthur Inacio — https://github.com/arthurinacio011
-• Pedro Gomes — https://github.com/pedrogomes3020-sketch
+• Thiago José Barbosa — https://github.com/tjbarbosadev
+• Arthur Inácio Beltrão — https://github.com/arthurinacio011
+• Pedro Henrique Gomes da Silva — https://github.com/pedrogomes3020-sketch
 
 #ProjetoIntegrador #PHP #MySQL #WebDev #DestynTrips #Senac #TSI
 ```

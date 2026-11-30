@@ -1,7 +1,7 @@
 # Escopo do projeto — Destyn Trips
 
 **Disciplina:** Projeto Integrador II — Aplicação Web Dinâmica  
-**Equipe:** Thiago Barbosa, Arthur Inacio, Pedro Gomes  
+**Equipe:** Thiago José Barbosa, Arthur Inácio Beltrão, Pedro Henrique Gomes da Silva  
 **Organização:** [tsi-group-senac](https://github.com/tsi-group-senac)  
 **Repositório:** [projeto-integrador-php](https://github.com/tsi-group-senac/projeto-integrador-php)  
 **Figma:** [Média alta fidelidade](https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1)
