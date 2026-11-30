@@ -1,21 +1,38 @@
-# Resultados de validação — Agência Horizonte
+# Resultados de testes — Destyn Trips
 
-## Ambiente desta execução automatizada
+**Ambiente:** Docker Compose (`php:8.2-apache` + MySQL 8) · `http://localhost:3080`  
+**Data:** 2026-11-30
 
-- Host de desenvolvimento sem PHP/MySQL instalados no PATH no momento da implementação.
-- Scripts preparados em `tests/unit/run.php`, `tests/integration/run.php` e checklist E2E em `tests/e2e/CHECKLIST.md`.
-- Validação completa deve ser repetida no XAMPP da equipe conforme `docs/SETUP_XAMPP.md`.
+## Testes de unidade (`php tests/unit/run.php`)
 
-## Matriz
-
-| Camada | IDs | Status |
+| ID | Caso | Resultado |
 | --- | --- | --- |
-| Unidade | TU-01 … TU-05 | Scripts prontos; executar com `php tests/unit/run.php` no XAMPP |
-| Integração | TI-01 … TI-06 | Scripts prontos; executar com `php tests/integration/run.php` |
-| E2E | E2E-01 … E2E-06 | Checklist manual nos cinco breakpoints |
+| TU-01 | Validar cadastro obrigatório | PASS |
+| TU-02 | Validar senha e confirmação | PASS |
+| TU-03 | Validar pacote ativo | PASS |
+| TU-04 | Validar regras do CRUD de pacote | PASS |
+| TU-05 | Validar token CSRF | PASS |
 
-## Limitações registradas
+## Testes de integração (`php tests/integration/run.php`)
 
-- Tailwind via Play CDN (ambiente acadêmico).
-- Sem HTTPS no XAMPP; sessão acadêmica/local.
-- E2E depende de navegador local da equipe.
+Banco temporário `projeto_integrador_test` criado a partir de `database/database.sql`.
+
+| ID | Caso | Resultado |
+| --- | --- | --- |
+| TI-01 | Criar e autenticar cliente | PASS |
+| TI-02 | Persistir pacote e destino relacionado | PASS |
+| TI-03 | Registrar aquisição no usuário da sessão | PASS |
+| TI-04 | Bloquear acesso administrativo | PASS |
+| TI-05 | Preservar histórico ao desativar pacote | PASS |
+| TI-06 | Calcular indicadores administrativos | PASS |
+
+## Smoke E2E (manual / screenshots)
+
+| Fluxo | Resultado |
+| --- | --- |
+| Landing HTTP 200 | OK |
+| Catálogo / roteiro Dubai | OK |
+| Login cliente + dashboard | OK |
+| Login admin + pacotes | OK |
+
+Evidências visuais: [`docs/images/`](images/) · checklist: [`tests/e2e/CHECKLIST.md`](../tests/e2e/CHECKLIST.md)

@@ -8,15 +8,18 @@ Use esta pasta como referência para o modelo de dados da equipe, para a exporta
 
 Utilize esta pasta para versionar a estrutura do banco MySQL do projeto.
 
-## Arquivo principal
+## Scripts SQL (entrega final)
 
-```text
-database.sql
-```
+| Arquivo | Tipo |
+| --- | --- |
+| `ddl.sql` / `database.sql` | DDL — estrutura |
+| `dml.sql` | DML — dados demo |
+| `dql.sql` | DQL — consultas de exemplo |
+| `migrations/001_initial_schema.sql` | Migration inicial |
+| `backups/projeto_integrador_backup.sql` | Dump completo |
 
-Ele permite criar a estrutura do banco utilizando o phpMyAdmin. O schema usa
-`utf8mb4`, chaves estrangeiras restritivas e desativação lógica por meio de
-`is_active` para destinos e pacotes.
+O schema usa `utf8mb4`, chaves estrangeiras restritivas e desativação lógica
+(`is_active`) para destinos e pacotes.
 
 ## Backup completo (faculdade / outro PC)
 
