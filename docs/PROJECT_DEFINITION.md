@@ -1,56 +1,57 @@
 # Definição do Projeto
 
-> Use este documento para registrar a identidade do grupo, a proposta da aplicação e os principais dados da Atividade 01.
-
-## Para que serve
-
-Este arquivo concentra as informações que definem o projeto antes do desenvolvimento começar. Ele evita decisões soltas em mensagens, protege o escopo e ajuda a equipe a manter o mesmo entendimento sobre a solução.
+Documento de identidade do grupo e da proposta Destyn Trips (Atividade 01 / entrega final).
 
 ## Equipe
 
-**Nome da equipe:**
+**Nome da equipe:** Destyn Trips / tsi-group-senac
 
 **Integrantes:**
 
 | Nome | GitHub | Responsabilidade |
-|---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| --- | --- | --- |
+| Thiago Barbosa | [tjbarbosadev](https://github.com/tjbarbosadev) | Spec-driven lead, backend, banco, integração, commits |
+| Arthur Inacio | [arthurinacio011](https://github.com/arthurinacio011) | Design / Figma, identidade visual, revisão de UI |
+| Pedro Gomes | [pedrogomes3020-sketch](https://github.com/pedrogomes3020-sketch) | Requisitos, documentação, apresentação |
+
+> Processo: PRD → TechSpec → Tasks → código. Commits centralizados em `tjbarbosadev` por acordo pedagógico (spec-driven).
 
 ## Aplicação
 
-**Nome:**
+**Nome:** Destyn Trips
 
-**Segmento:**
+**Segmento:** Agência digital de viagens (simulação acadêmica)
 
-**Problema:**
+**Problema:** Visitantes e clientes precisam descobrir roteiros, cadastrar-se e registrar reservas de pacotes em uma aplicação web completa (front, back e banco), sem pagamento real.
 
-**Público-alvo:**
+**Público-alvo:** Visitantes curiosos por destinos; clientes cadastrados que reservam pacotes; administradores que gerenciam catálogo e acompanham indicadores.
 
-**Objetivo:**
+**Objetivo:** Entregar uma aplicação web dinâmica que atenda aos requisitos da disciplina (login, admin, entidades relacionadas, CRUD, integração FE/BE/DB e identidade visual própria).
 
 ## Funcionalidades iniciais
 
-- 
-- 
-- 
+- Landing page e catálogo de roteiros
+- Cadastro / login com sessão
+- Compra simulada e histórico do cliente
+- Área administrativa (dashboard, CRUD de pacotes, clientes e reservas)
 
 ## Entidades iniciais do banco
 
-1. 
-2. 
+1. `users`
+2. `destinations`
+3. `packages`
+4. `purchases`
 
 **Relacionamento esperado:**
 
 ```text
-ENTIDADE_A (1) -------- (N) ENTIDADE_B
+users (1) -------- (N) purchases (N) -------- (1) packages (N) -------- (1) destinations
 ```
 
 ## Links
 
-- Figma:
-- Board:
-- Organization:
-- Repositório:
+- Figma: https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1
+- Board: Notion da disciplina (Projeto Integrador II)
+- Organization: https://github.com/tsi-group-senac
+- Repositório: https://github.com/tsi-group-senac/projeto-integrador-php
+- Domínio de marca: https://destyntrips.com.br

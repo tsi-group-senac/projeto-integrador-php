@@ -1,33 +1,31 @@
-# Arquitetura Inicial
+# Arquitetura — Destyn Trips
 
-> Este documento explica a função das pastas do template e o fluxo básico entre interface, PHP e banco de dados.
+Aplicação web acadêmica **server-rendered** em PHP com MySQL.
 
-## Para que serve
-
-Use esta referência para orientar a organização do código e evitar misturar interface, regra de negócio e SQL no mesmo arquivo.
-
-## Estrutura
+## Visão em camadas
 
 ```text
-frontend/   → interface e páginas
-backend/    → regras de negócio e acesso a dados
-database/   → scripts SQL
-docs/       → documentação
-.github/    → governança do repositório
+Navegador
+  → frontend/pages + components (HTML, Tailwind CDN, CSS)
+  → backend/controllers
+  → backend/services (auth, CSRF, domínio)
+  → backend/models (PDO prepared statements)
+  → MySQL (projeto_integrador)
 ```
 
-## Princípio da organização
+Bootstrap: `backend/bootstrap.php`.
 
-Evite concentrar HTML, consultas SQL, regras de negócio e estilos em um único arquivo. A estrutura poderá evoluir durante a disciplina conforme novos conceitos forem apresentados.
+## Princípios
 
-## Fluxo conceitual
+- Sem API REST pública — ações HTTP nas páginas PHP
+- Separação clara de papéis `admin` / `customer`
+- Mutações via POST + CSRF + PRG
+- Catálogo com soft-delete (`is_active`)
+- Compra simulada (sem gateway)
 
-```text
-Usuário
-  ↓
-Interface (HTML/CSS/Bootstrap)
-  ↓
-PHP
-  ↓
-MySQL
-```
+## Documentação detalhada
+
+- Front-end: [`entrega/FRONTEND.md`](entrega/FRONTEND.md)
+- Back-end: [`entrega/BACKEND.md`](entrega/BACKEND.md)
+- Banco: [`entrega/BANCO_DE_DADOS.md`](entrega/BANCO_DE_DADOS.md)
+- TechSpec: [`.agents/techspec.md`](../.agents/techspec.md)
