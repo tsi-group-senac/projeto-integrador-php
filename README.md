@@ -305,9 +305,9 @@ Checklist E2E: [`tests/e2e/CHECKLIST.md`](tests/e2e/CHECKLIST.md) · Resultados:
 
 | Integrante | GitHub |
 | --- | --- |
-| Thiago Barbosa | [tjbarbosadev](https://github.com/tjbarbosadev) |
-| Arthur Inacio | [arthurinacio011](https://github.com/arthurinacio011) |
-| Pedro Gomes | [pedrogomes3020-sketch](https://github.com/pedrogomes3020-sketch) |
+| Thiago José Barbosa | [tjbarbosadev](https://github.com/tjbarbosadev) |
+| Arthur Inácio Beltrão | [arthurinacio011](https://github.com/arthurinacio011) |
+| Pedro Henrique Gomes da Silva | [pedrogomes3020-sketch](https://github.com/pedrogomes3020-sketch) |
 
 Projeto Integrador II — TSI / Senac · Organização [`tsi-group-senac`](https://github.com/tsi-group-senac)
 

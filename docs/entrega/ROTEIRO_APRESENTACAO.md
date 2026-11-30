@@ -1,7 +1,7 @@
 # Roteiro de apresentação — Destyn Trips
 
 **Duração sugerida:** 12–15 minutos + perguntas  
-**Integrantes:** Thiago Barbosa · Arthur Inacio · Pedro Gomes
+**Integrantes:** Thiago José Barbosa · Arthur Inácio Beltrão · Pedro Henrique Gomes da Silva
 
 ---
 
@@ -9,10 +9,10 @@
 
 | # | Bloco | Quem fala | Tempo |
 | --- | --- | --- | --- |
-| 1 | Problema, objetivos e público | Pedro Gomes | 2 min |
-| 2 | Design e identidade visual (Figma) | Arthur Inacio | 2 min |
-| 3 | Arquitetura e tecnologias | Thiago Barbosa | 2 min |
-| 4 | Modelo de dados | Thiago Barbosa | 1,5 min |
+| 1 | Problema, objetivos e público | Pedro Henrique Gomes da Silva | 2 min |
+| 2 | Design e identidade visual (Figma) | Arthur Inácio Beltrão | 2 min |
+| 3 | Arquitetura e tecnologias | Thiago José Barbosa | 2 min |
+| 4 | Modelo de dados | Thiago José Barbosa | 1,5 min |
 | 5 | Demonstração ao vivo | Todos (piloto: Thiago) | 4 min |
 | 6 | Desafios, resultados e evoluções | Arthur + Pedro | 2 min |
 | 7 | Encerramento | Equipe | 0,5 min |
