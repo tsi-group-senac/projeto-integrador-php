@@ -1,5 +1,7 @@
 # Roteiro de apresentação — Destyn Trips
 
+**Data prevista:** 04/12/2026 (sexta-feira, 19:10–22:45)
+
 **Duração sugerida:** 12–15 minutos + perguntas  
 **Integrantes:** Thiago José Barbosa · Arthur Inácio Beltrão · Pedro Henrique Gomes da Silva
 
