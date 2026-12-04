@@ -97,9 +97,19 @@ final class PackageService
     {
         $errors = [];
 
-        $destinationId = filter_var($input['destination_id'] ?? null, FILTER_VALIDATE_INT, [
-            'options' => ['min_range' => 1],
-        ]);
+        $destinationName = trim((string) ($input['destination_name'] ?? ''));
+        if ($destinationName === '' && isset($input['destination_id'])) {
+            $legacyId = filter_var($input['destination_id'], FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1],
+            ]);
+            if ($legacyId !== false && $legacyId !== null) {
+                $legacy = $this->destinations->findById((int) $legacyId);
+                if ($legacy !== null) {
+                    $destinationName = (string) $legacy['name'];
+                }
+            }
+        }
+
         $title = trim((string) ($input['title'] ?? ''));
         $summary = trim((string) ($input['summary'] ?? ''));
         $description = trim((string) ($input['description'] ?? ''));
@@ -110,10 +120,8 @@ final class PackageService
         $isActive = isset($input['is_active']) && (string) $input['is_active'] === '1';
         $isFeatured = isset($input['is_featured']) && (string) $input['is_featured'] === '1';
 
-        if ($destinationId === false || $destinationId === null) {
-            $errors['destination_id'] = 'Selecione um destino válido.';
-        } elseif ($this->destinations->findById($destinationId) === null) {
-            $errors['destination_id'] = 'Destino inexistente.';
+        if (mb_strlen($destinationName) < 2 || mb_strlen($destinationName) > 120) {
+            $errors['destination_name'] = 'Informe a cidade/destino entre 2 e 120 caracteres.';
         }
 
         if (mb_strlen($title) < 3 || mb_strlen($title) > 160) {
@@ -137,7 +145,7 @@ final class PackageService
         }
 
         $package = [
-            'destination_id' => $destinationId === false ? 0 : (int) $destinationId,
+            'destination_name' => $destinationName,
             'title' => $title,
             'summary' => $summary,
             'description' => $description,
@@ -159,7 +167,9 @@ final class PackageService
             throw new InvalidArgumentException(json_encode($validated['errors'], JSON_UNESCAPED_UNICODE));
         }
 
-        return $this->packages->create($validated['package']);
+        $payload = $this->withResolvedDestination($validated['package']);
+
+        return $this->packages->create($payload);
     }
 
     public function update(int $id, array $input, int $actorId): array
@@ -172,7 +182,9 @@ final class PackageService
             throw new InvalidArgumentException(json_encode($validated['errors'], JSON_UNESCAPED_UNICODE));
         }
 
-        return $this->packages->update($id, $validated['package']);
+        $payload = $this->withResolvedDestination($validated['package']);
+
+        return $this->packages->update($id, $payload);
     }
 
     public function delete(int $id, int $actorId): void
@@ -194,9 +206,50 @@ final class PackageService
         }
     }
 
-    private function slugify(string $name): string
+    /**
+     * @param array<string, mixed> $package
+     * @return array<string, mixed>
+     */
+    private function withResolvedDestination(array $package): array
+    {
+        $name = (string) $package['destination_name'];
+        $summary = (string) $package['summary'];
+        unset($package['destination_name']);
+
+        $existing = $this->destinations->findByNameInsensitive($name);
+        if ($existing !== null) {
+            $destinationId = (int) $existing['id'];
+            if ((int) $existing['is_active'] !== 1) {
+                $this->destinations->reactivate($destinationId);
+            }
+            $package['destination_id'] = $destinationId;
+
+            return $package;
+        }
+
+        $created = $this->destinations->create([
+            'name' => $name,
+            'description' => $summary !== '' ? $summary : $name,
+            'image_path' => null,
+            'is_active' => true,
+        ]);
+        $package['destination_id'] = (int) $created['id'];
+
+        return $package;
+    }
+
+    public function slugify(string $name): string
     {
         $slug = mb_strtolower(trim($name));
+        $map = [
+            'á' => 'a', 'à' => 'a', 'ã' => 'a', 'â' => 'a', 'ä' => 'a',
+            'é' => 'e', 'ê' => 'e', 'ë' => 'e',
+            'í' => 'i', 'ï' => 'i',
+            'ó' => 'o', 'ô' => 'o', 'õ' => 'o', 'ö' => 'o',
+            'ú' => 'u', 'ü' => 'u',
+            'ç' => 'c',
+        ];
+        $slug = strtr($slug, $map);
         $slug = preg_replace('/[^a-z0-9]+/u', '-', $slug) ?? '';
 
         return trim($slug, '-') ?: 'destino';

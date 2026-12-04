@@ -7,7 +7,8 @@ require_once __DIR__ . '/../../backend/bootstrap.php';
 /** @var array<string, array<string, mixed>> $catalog */
 $catalog = require __DIR__ . '/../../backend/data/destinations-catalog.php';
 
-$slug = strtolower(trim((string) ($_GET['destino'] ?? '')));
+$rawDestino = trim((string) ($_GET['destino'] ?? ''));
+$slug = strtolower($rawDestino);
 $slug = str_replace([' ', '_'], '-', $slug);
 
 $aliases = [
@@ -21,14 +22,42 @@ $slug = $aliases[$slug] ?? $slug;
 $roteiro = $catalog[$slug] ?? null;
 
 if ($roteiro === null) {
-    // Allow ?destino=Dubai (city name) as fallback.
-    $needle = mb_strtolower((string) ($_GET['destino'] ?? ''));
+    // Allow ?destino=Dubai (city name) as fallback against catalog.
+    $needle = mb_strtolower($rawDestino);
     foreach ($catalog as $item) {
         if (mb_strtolower((string) $item['city']) === $needle) {
             $roteiro = $item;
             $slug = (string) $item['slug'];
             break;
         }
+    }
+}
+
+// Cidade só no banco (criada pelo admin via input): monta roteiro mínimo.
+if ($roteiro === null) {
+    try {
+        $dbDestination = $destinationModel->findActiveByNameOrSlug($slug !== '' ? $slug : $rawDestino);
+        if ($dbDestination === null && $rawDestino !== '') {
+            $dbDestination = $destinationModel->findActiveByNameOrSlug($rawDestino);
+        }
+        if ($dbDestination !== null) {
+            $city = (string) $dbDestination['name'];
+            $slug = $packageService->slugify($city);
+            $imagePath = trim((string) ($dbDestination['image_path'] ?? ''));
+            $roteiro = [
+                'slug' => $slug,
+                'city' => $city,
+                'country' => '',
+                'image' => $imagePath !== '' ? $imagePath : '/frontend/assets/images/rio.jpg',
+                'summary' => (string) $dbDestination['description'],
+                'description' => (string) $dbDestination['description'],
+                'duration_days' => 0,
+                'price' => 0,
+                'highlights' => [],
+            ];
+        }
+    } catch (PDOException $exception) {
+        error_log('Falha ao buscar destino no banco para roteiro: ' . $exception->getMessage());
     }
 }
 
@@ -88,7 +117,6 @@ if ($dbPackage !== null) {
         $buyLabel = __('package.edit_admin');
         $showRegister = false;
     } else {
-        // Visitante: login e depois volta para a compra deste pacote.
         $buyUrl = app_url('/frontend/pages/login.php');
         $buyLabel = __('package.login_to_buy');
         $showRegister = true;
@@ -126,7 +154,9 @@ require __DIR__ . '/../components/header.php';
                     <?= e(__('package.back')) ?>
                 </a>
                 <p class="font-script text-[40px] leading-none text-dt-orange sm:text-[52px]"><?= e((string) $roteiro['city']) ?></p>
-                <p class="mt-1 text-sm font-semibold tracking-[0.18em] text-white/90"><?= e(strtoupper((string) $roteiro['country'])) ?></p>
+                <?php if (trim((string) ($roteiro['country'] ?? '')) !== ''): ?>
+                    <p class="mt-1 text-sm font-semibold tracking-[0.18em] text-white/90"><?= e(strtoupper((string) $roteiro['country'])) ?></p>
+                <?php endif; ?>
                 <h1 class="mt-2 max-w-3xl text-[24px] font-semibold text-white sm:text-[32px]"><?= e($title) ?></h1>
             </div>
         </section>
@@ -160,10 +190,12 @@ require __DIR__ . '/../components/header.php';
                         <dt class="text-dt-muted"><?= e(__('package.duration_label')) ?></dt>
                         <dd class="font-semibold text-dt-ink"><?= e(__('package.days', ['n' => (string) $days])) ?></dd>
                     </div>
-                    <div class="flex items-center justify-between gap-3">
-                        <dt class="text-dt-muted"><?= e(__('roteiro.country')) ?></dt>
-                        <dd class="font-semibold text-dt-ink"><?= e((string) $roteiro['country']) ?></dd>
-                    </div>
+                    <?php if (trim((string) ($roteiro['country'] ?? '')) !== ''): ?>
+                        <div class="flex items-center justify-between gap-3">
+                            <dt class="text-dt-muted"><?= e(__('roteiro.country')) ?></dt>
+                            <dd class="font-semibold text-dt-ink"><?= e((string) $roteiro['country']) ?></dd>
+                        </div>
+                    <?php endif; ?>
                 </dl>
 
                 <a class="mt-5 inline-flex h-10 w-full items-center justify-center rounded-full bg-dt-orange text-sm font-semibold text-white hover:brightness-95" href="<?= e($buyUrl) ?>">
