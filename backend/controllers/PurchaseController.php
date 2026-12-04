@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../services/CardPaymentValidator.php';
+
 final class PurchaseController
 {
     private readonly CardPaymentValidator $cardValidator;
