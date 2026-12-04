@@ -126,4 +126,24 @@ final class Purchase
 
         return (int) $statement->fetchColumn();
     }
+
+    /**
+     * Cancela reserva confirmada do próprio usuário (reembolso simulado na UI).
+     */
+    public function cancelForUser(int $purchaseId, int $userId): bool
+    {
+        $statement = $this->pdo->prepare(
+            "UPDATE purchases
+             SET status = 'cancelled'
+             WHERE id = :id
+               AND user_id = :user_id
+               AND status = 'confirmed'"
+        );
+        $statement->execute([
+            'id' => $purchaseId,
+            'user_id' => $userId,
+        ]);
+
+        return $statement->rowCount() === 1;
+    }
 }

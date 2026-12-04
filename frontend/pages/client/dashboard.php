@@ -4,7 +4,20 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../../backend/bootstrap.php';
 
-$customer = $authService->requireRole('customer');
+$purchaseController = new PurchaseController($purchaseService, $csrfService, $authService);
+$customer = $purchaseController->requireCustomer();
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['action'] ?? '') === 'cancel') {
+    $result = $purchaseController->cancel($_POST);
+    if ($result['ok']) {
+        flash_set('success', $result['message'] ?? __('client.cancel_success'));
+    } else {
+        flash_set('error', $result['message'] ?? __('client.cancel_fail'));
+    }
+    header('Location: ' . app_url('/frontend/pages/client/dashboard.php'));
+    exit;
+}
+
 $purchases = [];
 $loadError = false;
 
@@ -55,6 +68,7 @@ require __DIR__ . '/../../components/header.php';
         <?php else: ?>
             <ul class="mt-4 space-y-4">
                 <?php foreach ($purchases as $purchase): ?>
+                    <?php $isCancelled = (string) $purchase['status'] === 'cancelled'; ?>
                     <li class="rounded-xl border border-brand-100 bg-white p-5 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
@@ -72,17 +86,34 @@ require __DIR__ . '/../../components/header.php';
                                 }
                                 ?>
                                 <p><?= e(__('client.status', ['status' => $statusLabel])) ?></p>
+                                <?php if ($isCancelled): ?>
+                                    <p class="mt-1 font-semibold text-dt-orange"><?= e(__('client.refund_note')) ?></p>
+                                <?php endif; ?>
                                 <?php if ((int) $purchase['package_is_active'] !== 1): ?>
                                     <p class="font-semibold text-amber-800"><?= e(__('client.inactive_note')) ?></p>
                                 <?php endif; ?>
                             </div>
                         </div>
-                        <p class="mt-3 text-sm font-semibold">
-                            <?= e(__('common.days_price', [
-                                'price' => number_format((float) $purchase['price'], 2, ',', '.'),
-                                'days' => (string) $purchase['duration_days'],
-                            ])) ?>
-                        </p>
+                        <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                            <p class="text-sm font-semibold">
+                                <?= e(__('common.days_price', [
+                                    'price' => number_format((float) $purchase['price'], 2, ',', '.'),
+                                    'days' => (string) $purchase['duration_days'],
+                                ])) ?>
+                            </p>
+                            <?php if (!$isCancelled): ?>
+                                <form method="post" action="<?= e(app_url('/frontend/pages/client/dashboard.php')) ?>"
+                                      onsubmit="return confirm(<?= json_encode(__('client.cancel_confirm'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>);">
+                                    <input type="hidden" name="action" value="cancel">
+                                    <input type="hidden" name="purchase_id" value="<?= (int) $purchase['id'] ?>">
+                                    <input type="hidden" name="csrf_token" value="<?= e($csrfService->token()) ?>">
+                                    <button type="submit"
+                                            class="inline-flex h-9 items-center rounded-full border border-[#d0d0d0] px-4 text-sm font-medium text-dt-ink hover:border-red-500 hover:text-red-700">
+                                        <?= e(__('client.cancel_trip')) ?>
+                                    </button>
+                                </form>
+                            <?php endif; ?>
+                        </div>
                     </li>
                 <?php endforeach; ?>
             </ul>

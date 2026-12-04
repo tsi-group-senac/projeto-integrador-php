@@ -26,6 +26,13 @@ final class PurchaseService
         return $this->purchases->listByUser($userId);
     }
 
+    public function cancel(int $userId, int $purchaseId): void
+    {
+        if (!$this->purchases->cancelForUser($purchaseId, $userId)) {
+            throw new RuntimeException('Não foi possível cancelar esta reserva.', 422);
+        }
+    }
+
     public function totals(): array
     {
         return [

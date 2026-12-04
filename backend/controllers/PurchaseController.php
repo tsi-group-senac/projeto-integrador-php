@@ -59,4 +59,40 @@ final class PurchaseController
             return ['ok' => false, 'message' => $exception->getMessage(), 'code' => $code];
         }
     }
+
+    /**
+     * @return array{ok: bool, message?: string, code?: int}
+     */
+    public function cancel(array $post): array
+    {
+        $customer = $this->requireCustomer();
+
+        try {
+            $this->csrf->validate(isset($post['csrf_token']) ? (string) $post['csrf_token'] : null);
+
+            $purchaseId = filter_var($post['purchase_id'] ?? null, FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1],
+            ]);
+
+            if ($purchaseId === false || $purchaseId === null) {
+                return ['ok' => false, 'message' => __('client.cancel_fail'), 'code' => 422];
+            }
+
+            $this->purchases->cancel((int) $customer['id'], (int) $purchaseId);
+
+            return ['ok' => true, 'message' => __('client.cancel_success')];
+        } catch (InvalidArgumentException $exception) {
+            return ['ok' => false, 'message' => $exception->getMessage(), 'code' => 422];
+        } catch (RuntimeException $exception) {
+            $code = (int) $exception->getCode();
+            if ($code === 422) {
+                return ['ok' => false, 'message' => __('client.cancel_fail'), 'code' => 422];
+            }
+            if ($code < 400 || $code > 599) {
+                $code = 500;
+            }
+
+            return ['ok' => false, 'message' => $exception->getMessage(), 'code' => $code];
+        }
+    }
 }
