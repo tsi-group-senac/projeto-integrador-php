@@ -69,7 +69,10 @@ require __DIR__ . '/../../components/header.php';
         <?php else: ?>
             <ul class="mt-4 space-y-4">
                 <?php foreach ($purchases as $purchase): ?>
-                    <?php $isCancelled = (string) $purchase['status'] === 'cancelled'; ?>
+                    <?php
+                    $isCancelled = (string) $purchase['status'] === 'cancelled';
+                    $canCancel = $purchaseService->isFutureConfirmed($purchase);
+                    ?>
                     <li class="rounded-xl border border-brand-100 bg-white p-5 shadow-sm">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
@@ -102,7 +105,7 @@ require __DIR__ . '/../../components/header.php';
                                     'days' => (string) $purchase['duration_days'],
                                 ])) ?>
                             </p>
-                            <?php if (!$isCancelled): ?>
+                            <?php if ($canCancel): ?>
                                 <form method="post" action="<?= e(app_url('/frontend/pages/client/dashboard.php')) ?>"
                                       onsubmit="return confirm(<?= json_encode(__('client.cancel_confirm'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>);">
                                     <input type="hidden" name="action" value="cancel">
