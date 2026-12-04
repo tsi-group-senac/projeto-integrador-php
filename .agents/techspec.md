@@ -436,7 +436,7 @@ O projeto acadêmico não possui plataforma de observabilidade. Deve haver:
 
 ### Conformidade com o AGENTS.md e as rules
 
-Foi verificada a raiz do projeto e não foram encontrados `AGENTS.md` nem arquivos em `.agents/rules/`. Portanto, não existem regras adicionais a aplicar. Esta especificação segue a arquitetura e as restrições documentadas em `project/README.md`, `project/docs/ARQUITETURA.md`, `project/docs/SETUP_XAMPP.md` e `project/database/database.sql`.
+Foi verificada a raiz do projeto e não foram encontrados `AGENTS.md` nem arquivos em `.agents/rules/`. Portanto, não existem regras adicionais a aplicar. Esta especificação segue a arquitetura e as restrições documentadas em `project/README_PI.md`, `project/docs/ARQUITETURA.md`, `project/docs/SETUP_XAMPP.md` e `project/database/database.sql`.
 
 ### Conformidade com skills
 
@@ -444,7 +444,7 @@ Não foram encontrados arquivos de skills aplicáveis em `.agents/skills/`. A es
 
 ### Arquivos relevantes e dependentes
 
-- `project/README.md`
+- `project/README_PI.md`
 - `project/index.php`
 - `project/frontend/index.php`
 - `project/frontend/pages/login.php`
