@@ -4,3 +4,8 @@ RUN docker-php-ext-install pdo pdo_mysql \
     && a2enmod rewrite
 
 WORKDIR /var/www/html
+
+COPY docker-entrypoint.dev.sh /usr/local/bin/docker-entrypoint.dev.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.dev.sh
+
+ENTRYPOINT ["docker-entrypoint.dev.sh"]
