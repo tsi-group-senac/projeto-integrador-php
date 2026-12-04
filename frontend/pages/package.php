@@ -34,7 +34,7 @@ $pageDescription = $package === null
     ? __('meta.default_description')
     : (string) $package['summary'];
 
-$image = app_url('/frontend/assets/images/rio.jpg');
+$image = app_url('/frontend/assets/images/rio.webp');
 if ($package !== null) {
     $image = !empty($package['image_path'])
         ? (string) $package['image_path']

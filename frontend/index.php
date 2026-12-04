@@ -17,9 +17,9 @@ try {
 }
 
 $heroImages = [
-    app_url('/frontend/assets/images/hero-travel-1.jpg'),
-    app_url('/frontend/assets/images/hero-travel-2.jpg'),
-    app_url('/frontend/assets/images/hero-travel-3.jpg'),
+    app_url('/frontend/assets/images/hero-travel-1.webp'),
+    app_url('/frontend/assets/images/hero-travel-2.webp'),
+    app_url('/frontend/assets/images/hero-travel-3.webp'),
 ];
 
 $activeNav = 'home';
@@ -95,7 +95,7 @@ require __DIR__ . '/components/header.php';
                 <?= e(__('home.catalog_empty')) ?>
             </div>
         <?php else: ?>
-        <div class="mt-10 grid gap-4 md:grid-cols-3">
+        <div class="mt-10 grid gap-4 md:grid-cols-3 md:items-stretch">
             <?php foreach (array_slice($featuredStatic, 0, 2) as $item): ?>
                 <?php
                 $destinationImage = app_url((string) $item['image']);
@@ -165,9 +165,9 @@ require __DIR__ . '/components/header.php';
         <div class="mt-10 grid gap-6 md:grid-cols-3">
             <?php
             $testimonials = [
-                ['avatar' => app_url('/frontend/assets/images/avatar-1.png'), 'name' => 'Ana Souza', 'role' => __('home.testimonial_role'), 'text' => __('home.testimonial_1')],
-                ['avatar' => app_url('/frontend/assets/images/avatar-2.png'), 'name' => 'Kani Diego', 'role' => __('home.testimonial_role'), 'text' => __('home.testimonial_2')],
-                ['avatar' => app_url('/frontend/assets/images/avatar-3.png'), 'name' => 'Lia Mendes', 'role' => __('home.testimonial_role'), 'text' => __('home.testimonial_3')],
+                ['avatar' => app_url('/frontend/assets/images/avatar-1.webp'), 'name' => 'Ana Souza', 'role' => __('home.testimonial_role'), 'text' => __('home.testimonial_1')],
+                ['avatar' => app_url('/frontend/assets/images/avatar-2.webp'), 'name' => 'Kani Diego', 'role' => __('home.testimonial_role'), 'text' => __('home.testimonial_2')],
+                ['avatar' => app_url('/frontend/assets/images/avatar-3.webp'), 'name' => 'Lia Mendes', 'role' => __('home.testimonial_role'), 'text' => __('home.testimonial_3')],
             ];
             foreach ($testimonials as $item):
                 $testimonialAvatar = $item['avatar'];

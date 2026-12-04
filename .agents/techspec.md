@@ -113,7 +113,7 @@ CsrfService
   "id": 1,
   "name": "Rio de Janeiro",
   "description": "Praias, cultura e paisagens urbanas.",
-  "image_path": "/frontend/assets/images/rio.jpg",
+  "image_path": "/frontend/assets/images/rio.webp",
   "is_active": true
 }
 ```
