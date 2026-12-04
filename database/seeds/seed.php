@@ -278,6 +278,22 @@ try {
         }
     }
 
+    // Mosaico da home: mesmos 7 destinos do layout estático anterior.
+    $featuredTitles = [
+        'Dubai Skyline',
+        'Bali Cultural',
+        'Sydney Harbour',
+        'Phuket Islands',
+        'Shanghai Lights',
+        'London Classics',
+        'Paris Romance',
+    ];
+    $pdo->exec('UPDATE packages SET is_featured = FALSE');
+    $featureStatement = $pdo->prepare('UPDATE packages SET is_featured = TRUE WHERE title = :title');
+    foreach ($featuredTitles as $featuredTitle) {
+        $featureStatement->execute(['title' => $featuredTitle]);
+    }
+
     $packageIds = $pdo->query('SELECT id FROM packages WHERE is_active = TRUE ORDER BY id ASC')->fetchAll(PDO::FETCH_COLUMN);
     $customerIds = $demoCustomerIds;
 

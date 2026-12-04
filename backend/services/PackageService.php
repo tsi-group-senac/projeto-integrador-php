@@ -21,6 +21,52 @@ final class PackageService
         return $this->packages->findAllWithDestinations();
     }
 
+    /**
+     * Cards do mosaico (home/tours): destinos com pacote em destaque.
+     *
+     * @return list<array{slug: string, city: string, country: string, image: string, class: string}>
+     */
+    public function listFeaturedForMosaic(): array
+    {
+        /** @var array<string, array{slug: string, city: string, country: string, image: string}> $catalog */
+        $catalog = require dirname(__DIR__) . '/data/destinations-catalog.php';
+        $byCity = [];
+        foreach ($catalog as $entry) {
+            $byCity[mb_strtolower((string) $entry['city'])] = $entry;
+        }
+
+        $layoutClasses = [
+            'min-h-[335px]',
+            'min-h-[335px]',
+            'min-h-[218px]',
+            'min-h-[218px]',
+            'min-h-[218px]',
+            'min-h-[335px]',
+            'min-h-[335px]',
+        ];
+
+        $items = [];
+        foreach ($this->packages->findFeaturedDestinations() as $index => $row) {
+            $name = (string) $row['name'];
+            $entry = $byCity[mb_strtolower($name)] ?? null;
+            $imagePath = trim((string) ($row['image_path'] ?? ''));
+            if ($imagePath === '' && $entry !== null) {
+                $imagePath = (string) $entry['image'];
+            }
+
+            $slug = $entry['slug'] ?? $this->slugify($name);
+            $items[] = [
+                'slug' => $slug,
+                'city' => $entry['city'] ?? $name,
+                'country' => $entry['country'] ?? '',
+                'image' => $imagePath,
+                'class' => $layoutClasses[$index] ?? 'min-h-[218px]',
+            ];
+        }
+
+        return $items;
+    }
+
     public function findById(int $id): array
     {
         $package = $this->packages->findById($id);
@@ -62,6 +108,7 @@ final class PackageService
         ]);
         $priceRaw = str_replace(',', '.', trim((string) ($input['price'] ?? '')));
         $isActive = isset($input['is_active']) && (string) $input['is_active'] === '1';
+        $isFeatured = isset($input['is_featured']) && (string) $input['is_featured'] === '1';
 
         if ($destinationId === false || $destinationId === null) {
             $errors['destination_id'] = 'Selecione um destino válido.';
@@ -97,6 +144,7 @@ final class PackageService
             'duration_days' => $durationDays === false ? 0 : (int) $durationDays,
             'price' => is_numeric($priceRaw) ? number_format((float) $priceRaw, 2, '.', '') : '0.00',
             'is_active' => $isActive,
+            'is_featured' => $isFeatured,
         ];
 
         return ['package' => $package, 'errors' => $errors];
@@ -144,5 +192,13 @@ final class PackageService
             error_log('Falha ao excluir pacote, desativando: ' . $exception->getMessage());
             $this->packages->deactivate($id);
         }
+    }
+
+    private function slugify(string $name): string
+    {
+        $slug = mb_strtolower(trim($name));
+        $slug = preg_replace('/[^a-z0-9]+/u', '-', $slug) ?? '';
+
+        return trim($slug, '-') ?: 'destino';
     }
 }

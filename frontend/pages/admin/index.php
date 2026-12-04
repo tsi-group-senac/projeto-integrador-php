@@ -31,7 +31,7 @@ require __DIR__ . '/../../components/header.php';
             <p class="mt-2 text-sm text-dt-muted"><?= e(__('admin.dashboard_hello', ['name' => (string) $admin['name']])) ?></p>
         </div>
         <div class="flex flex-wrap gap-2">
-            <a class="inline-flex h-9 items-center rounded-full bg-dt-orange px-4 text-sm font-semibold text-white hover:brightness-95" href="<?= e(app_url('/frontend/pages/admin/packages.php')) ?>"><?= e(__('admin.packages')) ?></a>
+            <a class="inline-flex h-9 items-center rounded-full border border-dt-orange px-4 text-sm font-semibold text-dt-orange hover:bg-[#fff8ee]" href="<?= e(app_url('/frontend/pages/admin/packages.php')) ?>"><?= e(__('admin.packages')) ?></a>
             <a class="inline-flex h-9 items-center rounded-full border border-dt-orange px-4 text-sm font-semibold text-dt-orange hover:bg-[#fff8ee]" href="<?= e(app_url('/frontend/pages/admin/users.php')) ?>"><?= e(__('admin.customers')) ?></a>
             <a class="inline-flex h-9 items-center rounded-full border border-dt-orange px-4 text-sm font-semibold text-dt-orange hover:bg-[#fff8ee]" href="<?= e(app_url('/frontend/pages/admin/reservations.php')) ?>"><?= e(__('admin.reservations')) ?></a>
         </div>

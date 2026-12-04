@@ -22,10 +22,31 @@ final class Package
         return $statement->fetchAll();
     }
 
+    /**
+     * Destinos distintos com pelo menos um pacote ativo em destaque (mosaico).
+     *
+     * @return list<array{id: int|string, name: string, image_path: ?string}>
+     */
+    public function findFeaturedDestinations(): array
+    {
+        $statement = $this->pdo->query(
+            'SELECT d.id, d.name, d.image_path
+             FROM destinations d
+             INNER JOIN packages p ON p.destination_id = d.id
+             WHERE p.is_featured = TRUE
+               AND p.is_active = TRUE
+               AND d.is_active = TRUE
+             GROUP BY d.id, d.name, d.image_path
+             ORDER BY MIN(p.id) ASC'
+        );
+
+        return $statement->fetchAll();
+    }
+
     public function findActiveById(int $id): ?array
     {
         $statement = $this->pdo->prepare(
-            'SELECT p.id, p.title, p.summary, p.description, p.duration_days, p.price, p.is_active,
+            'SELECT p.id, p.title, p.summary, p.description, p.duration_days, p.price, p.is_active, p.is_featured,
                     d.id AS destination_id, d.name AS destination_name,
                     d.description AS destination_description, d.image_path
              FROM packages p
@@ -43,7 +64,7 @@ final class Package
     {
         $statement = $this->pdo->prepare(
             'SELECT p.id, p.destination_id, p.title, p.summary, p.description, p.duration_days,
-                    p.price, p.is_active, p.created_at, p.updated_at,
+                    p.price, p.is_active, p.is_featured, p.created_at, p.updated_at,
                     d.name AS destination_name
              FROM packages p
              INNER JOIN destinations d ON d.id = p.destination_id
@@ -60,10 +81,10 @@ final class Package
     {
         $statement = $this->pdo->query(
             'SELECT p.id, p.destination_id, p.title, p.summary, p.description, p.duration_days,
-                    p.price, p.is_active, d.name AS destination_name
+                    p.price, p.is_active, p.is_featured, d.name AS destination_name
              FROM packages p
              INNER JOIN destinations d ON d.id = p.destination_id
-             ORDER BY p.is_active DESC, p.title ASC, p.id ASC'
+             ORDER BY p.is_active DESC, p.is_featured DESC, p.title ASC, p.id ASC'
         );
 
         return $statement->fetchAll();
@@ -73,9 +94,9 @@ final class Package
     {
         $statement = $this->pdo->prepare(
             'INSERT INTO packages (
-                 destination_id, title, summary, description, duration_days, price, is_active
+                 destination_id, title, summary, description, duration_days, price, is_active, is_featured
              ) VALUES (
-                 :destination_id, :title, :summary, :description, :duration_days, :price, :is_active
+                 :destination_id, :title, :summary, :description, :duration_days, :price, :is_active, :is_featured
              )'
         );
         $statement->execute([
@@ -86,6 +107,7 @@ final class Package
             'duration_days' => $data['duration_days'],
             'price' => $data['price'],
             'is_active' => $data['is_active'] ? 1 : 0,
+            'is_featured' => $data['is_featured'] ? 1 : 0,
         ]);
 
         $created = $this->findById((int) $this->pdo->lastInsertId());
@@ -107,7 +129,8 @@ final class Package
                  description = :description,
                  duration_days = :duration_days,
                  price = :price,
-                 is_active = :is_active
+                 is_active = :is_active,
+                 is_featured = :is_featured
              WHERE id = :id'
         );
         $statement->execute([
@@ -119,6 +142,7 @@ final class Package
             'duration_days' => $data['duration_days'],
             'price' => $data['price'],
             'is_active' => $data['is_active'] ? 1 : 0,
+            'is_featured' => $data['is_featured'] ? 1 : 0,
         ]);
 
         $updated = $this->findById($id);
