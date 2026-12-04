@@ -2,7 +2,7 @@
 
 **Marca:** Destyn Trips  
 **Domínio:** [destyntrips.com.br](https://destyntrips.com.br)  
-**Figma (média alta fidelidade):** https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1
+**Figma (média alta fidelidade):** https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1&t=MaV8AsF4yMRRTvNB-1
 
 ---
 
@@ -63,4 +63,4 @@ Padrões:
 
 O arquivo **Media alta fidelidade** contém as telas de referência da experiência Destyn Trips. A implementação PHP/Tailwind segue tokens e composição definidos nesse arquivo e em [`docs/IDENTIDADE_VISUAL.md`](../IDENTIDADE_VISUAL.md).
 
-**Link:** https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1
+**Link:** https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1&t=MaV8AsF4yMRRTvNB-1

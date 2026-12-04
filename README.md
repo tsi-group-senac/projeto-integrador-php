@@ -597,7 +597,7 @@ A aplicação deverá ser:
 
 > A equipe deverá atualizar esta seção.
 
-- 🎨 **Figma:** `INSERIR_LINK_FIGMA`
+- 🎨 **Figma:** https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1&t=MaV8AsF4yMRRTvNB-1
 - 📋 **Board de tarefas:** `INSERIR_LINK_BOARD`
 - 🐙 **GitHub Organization:** `INSERIR_LINK_ORGANIZATION`
 - 📦 **Repositório:** `INSERIR_LINK_REPOSITORIO`

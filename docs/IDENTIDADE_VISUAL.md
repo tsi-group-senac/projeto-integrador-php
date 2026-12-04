@@ -1,7 +1,7 @@
 # Identidade Visual — Destyn Trips
 
 Marca: **Destyn Trips** · Domínio: [destyntrips.com.br](https://destyntrips.com.br)  
-Figma: [Média alta fidelidade](https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1)  
+Figma: [Média alta fidelidade](https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1&t=MaV8AsF4yMRRTvNB-1)  
 Design Guide (PDF): [`entrega/DESIGN_GUIDE.pdf`](entrega/DESIGN_GUIDE.pdf)
 
 ## Logo

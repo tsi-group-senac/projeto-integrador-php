@@ -19,4 +19,4 @@ Pacote obrigatório do Projeto Integrador II (Destyn Trips).
 | Roteiro apresentação | [ROTEIRO_APRESENTACAO.md](ROTEIRO_APRESENTACAO.md) |
 | LinkedIn | [LINKEDIN_POST.md](LINKEDIN_POST.md) |
 
-**Figma:** https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1
+**Figma:** https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1&t=MaV8AsF4yMRRTvNB-1
