@@ -19,6 +19,8 @@ database/backups/projeto_integrador_backup.sql
 http://localhost/projeto-integrador-php/
 ```
 
+CSS (Tailwind), Lucide e fontes já estão em `frontend/` — **não** é necessário Node nem acesso a CDN para o layout funcionar offline.
+
 ## Contas demo
 
 | Papel | E-mail | Senha |

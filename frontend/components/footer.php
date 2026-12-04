@@ -86,7 +86,7 @@ $socialLinks = [
         </div>
     </div>
 </footer>
-<script src="https://unpkg.com/lucide@0.469.0"></script>
+<script src="<?= e(app_url('/frontend/js/lucide.min.js')) ?>"></script>
 <script src="<?= e(app_url('/frontend/js/main.js')) ?>" defer></script>
 </body>
 </html>
