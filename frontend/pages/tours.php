@@ -37,7 +37,7 @@ require __DIR__ . '/../components/header.php';
 ?>
 <main id="conteudo">
     <section class="relative h-[360px] overflow-hidden sm:h-[420px]">
-        <img class="absolute inset-0 h-full w-full object-cover" src="<?= e(app_url('/frontend/assets/images/gallery-wide.webp')) ?>" alt="<?= e(__('meta.tours_title')) ?>">
+        <img class="absolute inset-0 h-full w-full object-cover" src="<?= e(app_url('/frontend/assets/images/gallery-wide.png')) ?>" alt="<?= e(__('meta.tours_title')) ?>">
         <div class="absolute inset-0 bg-black/35"></div>
         <div class="relative z-10 flex h-full items-center justify-center">
             <h1 class="text-[48px] font-semibold text-white sm:text-[64px]">

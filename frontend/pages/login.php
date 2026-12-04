@@ -43,7 +43,7 @@ require __DIR__ . '/../components/header.php';
 <main id="conteudo" class="mx-auto max-w-site px-4 py-8 lg:px-[160px]">
     <div class="grid overflow-hidden rounded-[20px] lg:grid-cols-2">
         <div class="min-h-[420px]">
-            <img class="h-full w-full rounded-[20px] object-cover lg:rounded-none lg:rounded-l-[20px]" src="<?= e(app_url('/frontend/assets/images/hero-side-1.webp')) ?>" alt="<?= e(__('login.alt')) ?>">
+            <img class="h-full w-full rounded-[20px] object-cover lg:rounded-none lg:rounded-l-[20px]" src="<?= e(app_url('/frontend/assets/images/hero-side-1.png')) ?>" alt="<?= e(__('login.alt')) ?>">
         </div>
         <div class="relative flex flex-col justify-center bg-white px-6 py-10 sm:px-12">
             <div class="mb-2 text-dt-orange" aria-hidden="true">✈····</div>
@@ -74,7 +74,7 @@ require __DIR__ . '/../components/header.php';
                 <?= e(__('login.no_account')) ?>
                 <a class="font-semibold text-dt-orange hover:underline" href="<?= e(app_url('/frontend/pages/register.php')) ?>"><?= e(__('login.register_now')) ?></a>
             </p>
-            <img class="pointer-events-none absolute bottom-2 right-4 hidden w-40 opacity-90 lg:block" src="<?= e(app_url('/frontend/assets/images/world-decor.webp')) ?>" alt="">
+            <img class="pointer-events-none absolute bottom-2 right-4 hidden w-40 opacity-90 lg:block" src="<?= e(app_url('/frontend/assets/images/world-decor.png')) ?>" alt="">
         </div>
     </div>
 <?php require __DIR__ . '/../components/footer.php'; ?>

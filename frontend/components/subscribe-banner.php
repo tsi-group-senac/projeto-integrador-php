@@ -18,7 +18,7 @@ declare(strict_types=1);
             </p>
         </div>
         <div class="flex justify-center lg:justify-end">
-            <img class="max-h-[360px] object-contain" src="<?= e(app_url('/frontend/assets/images/subscribe-tourist.webp')) ?>" alt="<?= e(__('subscribe.alt')) ?>">
+            <img class="max-h-[360px] object-contain" src="<?= e(app_url('/frontend/assets/images/subscribe-tourist.png')) ?>" alt="<?= e(__('subscribe.alt')) ?>">
         </div>
     </div>
 </section>

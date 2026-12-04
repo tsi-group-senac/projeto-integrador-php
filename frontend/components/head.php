@@ -24,8 +24,37 @@ $favicons = app_url('/frontend/assets/favicons');
     <meta name="msapplication-TileColor" content="#faa935">
     <meta name="msapplication-config" content="<?= e($favicons) ?>/browserconfig.xml">
     <meta name="theme-color" content="#faa935">
-    <!-- Tailwind utilities (CSS estático versionado — sem Node/CDN; ver techspec) -->
-    <link rel="stylesheet" href="<?= e(app_url('/frontend/css/tailwind.css')) ?>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dt: {
+                            orange: '#faa935',
+                            ink: '#0b2727',
+                            muted: '#6e7074',
+                            sky: '#cae5f4',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        script: ['"Island Moments"', 'cursive'],
+                    },
+                    maxWidth: {
+                        site: '1440px',
+                        content: '1120px',
+                    },
+                    boxShadow: {
+                        search: '0 18px 40px rgba(11, 39, 39, 0.12)',
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Island+Moments&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(app_url('/frontend/css/styles.css')) ?>">
 </head>
 <body class="min-h-screen bg-white font-sans text-dt-ink antialiased">

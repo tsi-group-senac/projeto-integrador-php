@@ -27,6 +27,6 @@ $stats = [
     </div>
     <div class="relative mx-auto flex h-[360px] w-full max-w-[420px] items-center justify-center">
         <div class="absolute inset-8 rounded-full border-[18px] border-dt-orange/80"></div>
-        <img class="relative z-10 max-h-[340px] object-contain" src="<?= e(app_url('/frontend/assets/images/experience.webp')) ?>" alt="<?= e(__('experience.alt')) ?>">
+        <img class="relative z-10 max-h-[340px] object-contain" src="<?= e(app_url('/frontend/assets/images/experience.png')) ?>" alt="<?= e(__('experience.alt')) ?>">
     </div>
 </section>

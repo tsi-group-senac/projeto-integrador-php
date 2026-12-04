@@ -48,7 +48,7 @@ if ($roteiro === null) {
                 'slug' => $slug,
                 'city' => $city,
                 'country' => '',
-                'image' => $imagePath !== '' ? $imagePath : '/frontend/assets/images/rio.webp',
+                'image' => $imagePath !== '' ? $imagePath : '/frontend/assets/images/rio.jpg',
                 'summary' => (string) $dbDestination['description'],
                 'description' => (string) $dbDestination['description'],
                 'duration_days' => 0,
@@ -97,7 +97,7 @@ $title = $dbPackage !== null
     ? (string) $dbPackage['title']
     : ((string) ($roteiro['city'] ?? '') . ' — Destyn Trips');
 
-$image = app_url((string) ($roteiro['image'] ?? '/frontend/assets/images/rio.webp'));
+$image = app_url((string) ($roteiro['image'] ?? '/frontend/assets/images/rio.jpg'));
 if ($dbPackage !== null && !empty($dbPackage['image_path'])) {
     $imagePath = (string) $dbPackage['image_path'];
     $image = str_starts_with($imagePath, '/frontend/') ? app_url($imagePath) : $imagePath;
