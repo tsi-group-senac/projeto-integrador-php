@@ -181,6 +181,28 @@ try {
     fwrite(STDERR, $exception->getMessage() . "\n");
 }
 
+try {
+    $userId = (int) $pdo->query("SELECT id FROM users WHERE email = 'ti-cliente@example.test'")->fetchColumn();
+    $purchaseId = (int) $pdo->query(
+        "SELECT id FROM purchases WHERE user_id = {$userId} AND status = 'confirmed' ORDER BY id DESC LIMIT 1"
+    )->fetchColumn();
+    test_assert($purchaseId > 0, 'TI-07 precisa de reserva confirmada');
+    $purchaseService->cancel($userId, $purchaseId);
+    $row = $pdo->query("SELECT status FROM purchases WHERE id = {$purchaseId}")->fetch();
+    test_assert($row !== false && (string) $row['status'] === 'cancelled', 'TI-07 status cancelled');
+    $againBlocked = false;
+    try {
+        $purchaseService->cancel($userId, $purchaseId);
+    } catch (RuntimeException) {
+        $againBlocked = true;
+    }
+    test_assert($againBlocked, 'TI-07 não cancela de novo');
+    test_pass('TI-07', 'Cancelar reserva e simular reembolso');
+} catch (Throwable $exception) {
+    $failures++;
+    fwrite(STDERR, $exception->getMessage() . "\n");
+}
+
 $server->exec("DROP DATABASE IF EXISTS `{$testDb}`");
 
 exit($failures === 0 ? 0 : 1);

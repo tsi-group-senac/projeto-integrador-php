@@ -154,6 +154,27 @@ try {
     $count = (int) $pdo->query("SELECT COUNT(*) FROM destinations WHERE LOWER(name) = 'lisboa'")->fetchColumn();
     test_assert($count === 1, 'TU-06 apenas um destino Lisboa');
     test_pass('TU-06', 'Find-or-create de cidade sem duplicar');
+
+    $bought = $purchaseService->simulate(1, (int) $first['id']);
+    $purchaseService->cancel(1, (int) $bought['id']);
+    $again = $purchases->findById((int) $bought['id']);
+    test_assert($again !== null && (string) $again['status'] === 'cancelled', 'TU-07 status cancelled');
+    $blockedCancel = false;
+    try {
+        $purchaseService->cancel(1, (int) $bought['id']);
+    } catch (RuntimeException) {
+        $blockedCancel = true;
+    }
+    test_assert($blockedCancel, 'TU-07 não cancela de novo');
+    $foreignBlocked = false;
+    try {
+        $other = $purchaseService->simulate(1, (int) $second['id']);
+        $purchaseService->cancel(999, (int) $other['id']);
+    } catch (RuntimeException) {
+        $foreignBlocked = true;
+    }
+    test_assert($foreignBlocked, 'TU-07 bloqueia outro usuário');
+    test_pass('TU-07', 'Cancelar reserva com reembolso simulado');
 } catch (Throwable $exception) {
     $failures++;
     fwrite(STDERR, $exception->getMessage() . "\n");

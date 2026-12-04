@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS purchases (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id INT UNSIGNED NOT NULL,
     package_id INT UNSIGNED NOT NULL,
-    status ENUM('confirmed') NOT NULL DEFAULT 'confirmed',
+    status ENUM('confirmed', 'cancelled') NOT NULL DEFAULT 'confirmed',
     purchased_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     KEY idx_purchases_user_id (user_id),
     KEY idx_purchases_package_id (package_id),
