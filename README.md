@@ -234,14 +234,16 @@ http://localhost/projeto-integrador-php/
 
 ```bash
 docker compose up -d --build
-# app: http://localhost:3080  ·  MySQL: localhost:3307
+# app: http://127.0.0.1:3080  ·  MySQL: 127.0.0.1:3307
 ```
+
+O entrypoint do container espera o MySQL e executa `database/seeds/seed.php` automaticamente (senhas via `SEED_*` no Compose).
 
 ---
 
 ## Contas de demonstração
 
-Após importar o backup (ou rodar o seed com as senhas do guia):
+Após o seed Docker (ou importar o backup / rodar o seed manualmente):
 
 | Papel | E-mail | Senha |
 | --- | --- | --- |
