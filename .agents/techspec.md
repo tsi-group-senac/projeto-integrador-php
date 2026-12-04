@@ -398,9 +398,9 @@ Os E2E podem ser executados manualmente no navegador disponível no ambiente, re
 
 - XAMPP com Apache, PHP e MySQL ativos.
 - phpMyAdmin para importar o schema inicial.
-- Tailwind CSS no frontend via **CSS estático versionado** em `frontend/css/tailwind.css` (sem Node.js, Composer ou processo de build na entrega). Fontes e Lucide também são locais (`frontend/assets/fonts/`, `frontend/js/lucide.min.js`) para funcionar offline no XAMPP.
+- Tailwind CSS configurado para o frontend. Como o projeto não possui Node.js, Composer ou processo de build no template, a primeira implementação pode usar o Play CDN em ambiente acadêmico local; se o projeto receber um build, deve migrar para o compilador Tailwind e gerar um CSS versionado/minificado.
 - Credenciais locais copiadas de `backend/config/database.example.php` para `database.php`; o arquivo não deve ser versionado.
-- Nenhuma integração externa de negócio ou pacote Composer obrigatório; a entrega não depende de CDN de CSS/JS/fontes.
+- Nenhuma integração externa de negócio ou pacote Composer obrigatório; o único recurso externo previsto é o carregamento do Tailwind em desenvolvimento, conforme a estratégia de setup.
 - Seeds devem fornecer um administrador e dados de catálogo; a senha do seed deve ser definida por variável/localmente e não documentada em texto aberto.
 
 ## Monitoramento e observabilidade
@@ -430,7 +430,7 @@ O projeto acadêmico não possui plataforma de observabilidade. Deve haver:
 - O template não possui testes automatizados, middleware, logs centralizados ou framework; mitigação: helpers compartilhados, scripts de teste pequenos e checklist E2E.
 - Credenciais padrão do XAMPP podem ser inseguras fora do ambiente local; mitigação: manter configuração fora do Git e documentar que a solução é acadêmica/local.
 - Ausência de HTTPS no XAMPP reduz segurança de sessão; mitigação: não usar dados reais e recomendar HTTPS em qualquer implantação pública.
-- Utilitários Tailwind novos exigem regenerar `frontend/css/tailwind.css` (one-shot fora da entrega; o repositório versiona o artefato). Mitigação: HTML permanece utilizável sem JavaScript para ações essenciais.
+- O carregamento do Tailwind via CDN depende de rede e o Play CDN é apropriado apenas para desenvolvimento; mitigação: garantir HTML funcional sem JavaScript, avaliar o compilador Tailwind quando houver processo de build e considerar CSS gerado localmente para uso sem rede.
 - Exclusão física de pacotes pode quebrar histórico; mitigação: desativação lógica e FK restritiva.
 - Requisitos legais de acessibilidade são amplos; mitigação: aplicar checklist de teclado, foco, contraste, semântica, textos alternativos e testar os cinco breakpoints.
 

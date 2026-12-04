@@ -41,6 +41,3 @@ Desktop.ini
 # ==========================================================
 /vendor/
 /node_modules/
-
-# Cursor/Impeccable agent local config
-.impeccable/

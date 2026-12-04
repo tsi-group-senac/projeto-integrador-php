@@ -11,7 +11,7 @@ require __DIR__ . '/../components/header.php';
 ?>
 <main id="conteudo">
     <section class="relative h-[360px] overflow-hidden sm:h-[420px]">
-        <img class="absolute inset-0 h-full w-full object-cover" src="<?= e(app_url('/frontend/assets/images/hero-travel-2.webp')) ?>" alt="<?= e(__('meta.about_title')) ?>">
+        <img class="absolute inset-0 h-full w-full object-cover" src="<?= e(app_url('/frontend/assets/images/hero-travel-2.jpg')) ?>" alt="<?= e(__('meta.about_title')) ?>">
         <div class="absolute inset-0 bg-black/40"></div>
         <div class="relative z-10 mx-auto flex h-full max-w-content flex-col items-center justify-center px-4 text-center">
             <h1 class="text-[42px] font-semibold text-white sm:text-[56px]">
@@ -33,14 +33,14 @@ require __DIR__ . '/../components/header.php';
             </p>
         </div>
         <div>
-            <img class="w-full rounded-[20px] object-cover shadow-lg" src="<?= e(app_url('/frontend/assets/images/hero-travel-1.webp')) ?>" alt="<?= e(__('about.who')) ?>">
+            <img class="w-full rounded-[20px] object-cover shadow-lg" src="<?= e(app_url('/frontend/assets/images/hero-travel-1.jpg')) ?>" alt="<?= e(__('about.who')) ?>">
         </div>
     </section>
 
     <section class="bg-[#faf7f2]">
         <div class="mx-auto grid max-w-content items-start gap-10 px-4 py-16 lg:grid-cols-2 lg:px-0">
             <div class="order-2 lg:order-1">
-                <img class="w-full rounded-[20px] object-cover shadow-lg" src="<?= e(app_url('/frontend/assets/images/rio.webp')) ?>" alt="<?= e(__('about.mission')) ?>">
+                <img class="w-full rounded-[20px] object-cover shadow-lg" src="<?= e(app_url('/frontend/assets/images/rio.jpg')) ?>" alt="<?= e(__('about.mission')) ?>">
             </div>
             <div class="order-1 lg:order-2">
                 <h2 class="text-[32px] font-semibold text-dt-ink sm:text-[40px]">
