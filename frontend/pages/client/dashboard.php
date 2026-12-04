@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../../backend/bootstrap.php';
+require_once __DIR__ . '/../../../backend/controllers/PurchaseController.php';
 
 $purchaseController = new PurchaseController($purchaseService, $csrfService, $authService);
 $customer = $purchaseController->requireCustomer();
