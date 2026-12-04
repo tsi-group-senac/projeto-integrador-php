@@ -88,10 +88,8 @@ try {
 }
 
 try {
-    $pdo->exec("INSERT INTO destinations (name, description, is_active) VALUES ('Salvador', 'Bahia', 1)");
-    $destinationId = (int) $pdo->lastInsertId();
     $package = $packageService->create([
-        'destination_id' => $destinationId,
+        'destination_name' => 'Salvador',
         'title' => 'Salvador Cultural',
         'summary' => 'Três dias de cultura.',
         'description' => 'Roteiro de integração.',
@@ -108,6 +106,20 @@ try {
         }
     }
     test_assert($found, 'TI-02 pacote aparece no catálogo');
+
+    $dup = $packageService->create([
+        'destination_name' => 'salvador',
+        'title' => 'Salvador Beach',
+        'summary' => 'Praia e centro.',
+        'description' => 'Segundo roteiro.',
+        'duration_days' => 4,
+        'price' => '1100.00',
+        'is_active' => '1',
+    ], 1);
+    test_assert(
+        (int) $dup['destination_id'] === (int) $package['destination_id'],
+        'TI-02 não duplica destino'
+    );
     test_pass('TI-02', 'Persistir pacote e destino relacionado');
 } catch (Throwable $exception) {
     $failures++;

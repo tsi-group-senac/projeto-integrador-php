@@ -18,7 +18,7 @@ $formErrors = [];
 $destinations = $destinationModel->listActive();
 
 $values = [
-    'destination_id' => '',
+    'destination_name' => '',
     'title' => '',
     'summary' => '',
     'description' => '',
@@ -32,7 +32,7 @@ if ($isEdit) {
     try {
         $existing = $packageService->findById((int) $packageId);
         $values = [
-            'destination_id' => (string) $existing['destination_id'],
+            'destination_name' => (string) ($existing['destination_name'] ?? ''),
             'title' => (string) $existing['title'],
             'summary' => (string) $existing['summary'],
             'description' => (string) $existing['description'],
@@ -50,7 +50,7 @@ if ($isEdit) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$editLookupFailed) {
     $values = [
-        'destination_id' => (string) ($_POST['destination_id'] ?? ''),
+        'destination_name' => trim((string) ($_POST['destination_name'] ?? '')),
         'title' => trim((string) ($_POST['title'] ?? '')),
         'summary' => trim((string) ($_POST['summary'] ?? '')),
         'description' => trim((string) ($_POST['description'] ?? '')),
@@ -61,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$editLookupFailed) {
     ];
 
     $result = $packageController->save($isEdit ? (int) $packageId : null, array_merge($_POST, [
+        'destination_name' => $values['destination_name'],
         'is_active' => $values['is_active'],
         'is_featured' => $values['is_featured'],
     ]));
@@ -113,17 +114,26 @@ require __DIR__ . '/../../components/header.php';
         <input type="hidden" name="csrf_token" value="<?= e($csrfService->token()) ?>">
 
         <div>
-            <label class="mb-1 block text-sm font-semibold" for="destination_id"><?= e(__('admin.form_destination')) ?></label>
-            <select class="w-full rounded-lg border border-[#f3d7a8] px-3 py-2 outline-none focus:border-dt-orange" id="destination_id" name="destination_id" required>
-                <option value=""><?= e(__('admin.form_select')) ?></option>
+            <label class="mb-1 block text-sm font-semibold" for="destination_name"><?= e(__('admin.form_destination')) ?></label>
+            <input
+                class="w-full rounded-lg border border-[#f3d7a8] px-3 py-2 outline-none focus:border-dt-orange"
+                id="destination_name"
+                name="destination_name"
+                list="destination-suggestions"
+                required
+                maxlength="120"
+                autocomplete="off"
+                placeholder="<?= e(__('admin.form_destination_placeholder')) ?>"
+                value="<?= e($values['destination_name']) ?>"
+            >
+            <datalist id="destination-suggestions">
                 <?php foreach ($destinations as $destination): ?>
-                    <option value="<?= (int) $destination['id'] ?>" <?= $values['destination_id'] === (string) $destination['id'] ? 'selected' : '' ?>>
-                        <?= e((string) $destination['name']) ?>
-                    </option>
+                    <option value="<?= e((string) $destination['name']) ?>"></option>
                 <?php endforeach; ?>
-            </select>
-            <?php if (isset($fieldErrors['destination_id'])): ?>
-                <p class="mt-1 text-sm text-red-700"><?= e($fieldErrors['destination_id']) ?></p>
+            </datalist>
+            <p class="mt-1 text-xs text-dt-muted"><?= e(__('admin.form_destination_hint')) ?></p>
+            <?php if (isset($fieldErrors['destination_name'])): ?>
+                <p class="mt-1 text-sm text-red-700"><?= e($fieldErrors['destination_name']) ?></p>
             <?php endif; ?>
         </div>
 

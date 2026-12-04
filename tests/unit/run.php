@@ -118,7 +118,7 @@ try {
     test_pass('TU-03', 'Validar pacote ativo');
 
     $validated = $packageService->validateInput([
-        'destination_id' => 1,
+        'destination_name' => 'a',
         'title' => 'ab',
         'summary' => '',
         'description' => '',
@@ -128,6 +128,32 @@ try {
     ]);
     test_assert($validated['errors'] !== [], 'TU-04 deve rejeitar dados inválidos do pacote');
     test_pass('TU-04', 'Validar regras do CRUD de pacote');
+
+    $first = $packageService->create([
+        'destination_name' => 'Lisboa',
+        'title' => 'Lisboa Classic',
+        'summary' => 'Cidade luz.',
+        'description' => 'Roteiro de três dias.',
+        'duration_days' => 3,
+        'price' => '1200.00',
+        'is_active' => '1',
+    ], 1);
+    $second = $packageService->create([
+        'destination_name' => 'lisboa',
+        'title' => 'Lisboa Weekend',
+        'summary' => 'Fim de semana.',
+        'description' => 'Roteiro curto.',
+        'duration_days' => 2,
+        'price' => '800.00',
+        'is_active' => '1',
+    ], 1);
+    test_assert(
+        (int) $first['destination_id'] === (int) $second['destination_id'],
+        'TU-06 find-or-create não deve duplicar cidade'
+    );
+    $count = (int) $pdo->query("SELECT COUNT(*) FROM destinations WHERE LOWER(name) = 'lisboa'")->fetchColumn();
+    test_assert($count === 1, 'TU-06 apenas um destino Lisboa');
+    test_pass('TU-06', 'Find-or-create de cidade sem duplicar');
 } catch (Throwable $exception) {
     $failures++;
     fwrite(STDERR, $exception->getMessage() . "\n");
