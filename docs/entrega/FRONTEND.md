@@ -53,7 +53,7 @@ Arquivos em `backend/i18n/` (`pt_BR`, `en`, `es`). Troca via `locale.php` e sess
 
 - Manual: [`../IDENTIDADE_VISUAL.md`](../IDENTIDADE_VISUAL.md)
 - Design Guide: [`DESIGN_GUIDE.pdf`](DESIGN_GUIDE.pdf)
-- Figma: https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1
+- Figma: https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1&t=MaV8AsF4yMRRTvNB-1
 
 ## Breakpoints (mínimo)
 

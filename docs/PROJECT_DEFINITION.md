@@ -50,7 +50,7 @@ users (1) -------- (N) purchases (N) -------- (1) packages (N) -------- (1) dest
 
 ## Links
 
-- Figma: https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1
+- Figma: https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1&t=MaV8AsF4yMRRTvNB-1
 - Board: Notion da disciplina (Projeto Integrador II)
 - Organization: https://github.com/tsi-group-senac
 - Repositório: https://github.com/tsi-group-senac/projeto-integrador-php

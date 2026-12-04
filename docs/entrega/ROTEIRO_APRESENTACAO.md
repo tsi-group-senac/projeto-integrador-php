@@ -37,7 +37,7 @@ Apoio: `docs/entrega/ESCOPO_DO_PROJETO.pdf`
 
 - Marca: laranja `#faa935`, ink `#0b2727`, Montserrat.
 - Logo / favicon / componentes.
-- Mostrar Figma: https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1
+- Mostrar Figma: https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1&t=MaV8AsF4yMRRTvNB-1
 - Relação Figma → implementação PHP/Tailwind.
 
 ## 3. Arquitetura e stack (Thiago)

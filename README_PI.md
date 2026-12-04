@@ -6,7 +6,7 @@ Agência digital de viagens — catálogo de roteiros, autenticação, reservas 
 
 **Stack:** PHP puro · MySQL · Tailwind CSS (CDN) · Lucide · XAMPP / Docker · GitHub  
 **Domínio de marca:** [destyntrips.com.br](https://destyntrips.com.br)  
-**Figma:** [Média alta fidelidade](https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1)  
+**Figma:** [Média alta fidelidade](https://www.figma.com/design/n29z2UkCBbw386nqtGgYhs/Media-alta-fidelidade?node-id=0-1&t=MaV8AsF4yMRRTvNB-1)  
 **Organização:** [`tsi-group-senac`](https://github.com/tsi-group-senac) · **Repo:** [`projeto-integrador-php`](https://github.com/tsi-group-senac/projeto-integrador-php)
 
 | | |
