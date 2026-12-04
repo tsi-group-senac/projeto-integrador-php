@@ -15,6 +15,11 @@ Fluxo: **PRD → TECH → TASKS → implementação**. O histórico de commits p
 - [`.agents/SETUP_WINDOWS_XAMPP.md`](.agents/SETUP_WINDOWS_XAMPP.md) — ambiente Windows/XAMPP
 - [`.agents/README.md`](.agents/README.md) — índice da pasta `.agents/`
 
+## Documentação do produto
+
+- [`README_PI.md`](README_PI.md) — README completo Destyn Trips  
+- [`README.md`](README.md) — template/instruções do professor (disciplina)
+
 ## Entrega final
 
 Documentação obrigatória da disciplina: [`docs/entrega/`](docs/entrega/).
