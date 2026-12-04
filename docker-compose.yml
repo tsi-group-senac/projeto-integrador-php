@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     ports:
-      - "3080:80"
+      - "127.0.0.1:3080:80"
     volumes:
       - ./:/var/www/html
     environment:
@@ -18,6 +18,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - app_net
 
   db:
     image: mysql:8.0
@@ -34,6 +36,15 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+    networks:
+      - app_net
+
+networks:
+  # Explicit IPAM keeps Docker off 192.168.0.0/16 (home LAN / Claro modem).
+  app_net:
+    ipam:
+      config:
+        - subnet: 172.34.50.0/24
 
 volumes:
   agencia_mysql_data:
