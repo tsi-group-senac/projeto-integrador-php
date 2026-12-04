@@ -187,6 +187,7 @@ try {
         "SELECT id FROM purchases WHERE user_id = {$userId} AND status = 'confirmed' ORDER BY id DESC LIMIT 1"
     )->fetchColumn();
     test_assert($purchaseId > 0, 'TI-07 precisa de reserva confirmada');
+    $pdo->prepare('UPDATE purchases SET purchased_at = NOW() WHERE id = :id')->execute(['id' => $purchaseId]);
     $purchaseService->cancel($userId, $purchaseId);
     $row = $pdo->query("SELECT status FROM purchases WHERE id = {$purchaseId}")->fetch();
     test_assert($row !== false && (string) $row['status'] === 'cancelled', 'TI-07 status cancelled');

@@ -156,6 +156,12 @@ try {
     test_pass('TU-06', 'Find-or-create de cidade sem duplicar');
 
     $bought = $purchaseService->simulate(1, (int) $first['id']);
+    $pdo->prepare('UPDATE purchases SET purchased_at = :d WHERE id = :id')->execute([
+        'd' => (new DateTimeImmutable('today'))->format('Y-m-d H:i:s'),
+        'id' => (int) $bought['id'],
+    ]);
+    $bought = $purchases->findById((int) $bought['id']);
+    test_assert($bought !== null && $purchaseService->isFutureConfirmed($bought), 'TU-07 futuro cancelável');
     $purchaseService->cancel(1, (int) $bought['id']);
     $again = $purchases->findById((int) $bought['id']);
     test_assert($again !== null && (string) $again['status'] === 'cancelled', 'TU-07 status cancelled');
@@ -169,11 +175,29 @@ try {
     $foreignBlocked = false;
     try {
         $other = $purchaseService->simulate(1, (int) $second['id']);
+        $pdo->prepare('UPDATE purchases SET purchased_at = :d WHERE id = :id')->execute([
+            'd' => (new DateTimeImmutable('today'))->format('Y-m-d H:i:s'),
+            'id' => (int) $other['id'],
+        ]);
         $purchaseService->cancel(999, (int) $other['id']);
     } catch (RuntimeException) {
         $foreignBlocked = true;
     }
     test_assert($foreignBlocked, 'TU-07 bloqueia outro usuário');
+    $past = $purchaseService->simulate(1, (int) $second['id']);
+    $pdo->prepare('UPDATE purchases SET purchased_at = :d WHERE id = :id')->execute([
+        'd' => '2020-01-15 10:00:00',
+        'id' => (int) $past['id'],
+    ]);
+    $pastRow = $purchases->findById((int) $past['id']);
+    test_assert($pastRow !== null && !$purchaseService->isFutureConfirmed($pastRow), 'TU-07 passado não cancelável');
+    $pastBlocked = false;
+    try {
+        $purchaseService->cancel(1, (int) $past['id']);
+    } catch (RuntimeException) {
+        $pastBlocked = true;
+    }
+    test_assert($pastBlocked, 'TU-07 rejeita cancelar passado');
     test_pass('TU-07', 'Cancelar reserva com reembolso simulado');
 } catch (Throwable $exception) {
     $failures++;
