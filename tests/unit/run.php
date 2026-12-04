@@ -87,6 +87,7 @@ try {
         duration_days INTEGER NOT NULL,
         price REAL NOT NULL,
         is_active INTEGER NOT NULL DEFAULT 1,
+        is_featured INTEGER NOT NULL DEFAULT 0,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
         updated_at TEXT DEFAULT CURRENT_TIMESTAMP
     )');

@@ -5,10 +5,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../backend/bootstrap.php';
 
 $packages = [];
+$featuredStatic = [];
 $catalogError = false;
 
 try {
     $packages = $packageService->listActive();
+    $featuredStatic = $packageService->listFeaturedForMosaic();
 } catch (PDOException $exception) {
     error_log('Falha ao carregar catálogo: ' . $exception->getMessage());
     $catalogError = true;
@@ -18,16 +20,6 @@ $heroImages = [
     app_url('/frontend/assets/images/hero-travel-1.jpg'),
     app_url('/frontend/assets/images/hero-travel-2.jpg'),
     app_url('/frontend/assets/images/hero-travel-3.jpg'),
-];
-
-$featuredStatic = [
-    ['slug' => 'dubai', 'city' => 'Dubai', 'country' => 'UAE', 'image' => app_url('/frontend/assets/images/dest-dubai.jpg'), 'class' => 'min-h-[335px]'],
-    ['slug' => 'bali', 'city' => 'Bali', 'country' => 'Indonesia', 'image' => app_url('/frontend/assets/images/dest-bali.jpg'), 'class' => 'min-h-[335px]'],
-    ['slug' => 'sydney', 'city' => 'Sydney', 'country' => 'Australia', 'image' => app_url('/frontend/assets/images/dest-sydney.jpg'), 'class' => 'min-h-[218px]'],
-    ['slug' => 'phuket', 'city' => 'Phuket', 'country' => 'Indonesia', 'image' => app_url('/frontend/assets/images/dest-phuket.jpg'), 'class' => 'min-h-[218px]'],
-    ['slug' => 'shanghai', 'city' => 'Shanghai', 'country' => 'China', 'image' => app_url('/frontend/assets/images/dest-shanghai.jpg'), 'class' => 'min-h-[218px]'],
-    ['slug' => 'london', 'city' => 'London', 'country' => 'UK', 'image' => app_url('/frontend/assets/images/dest-london.jpg'), 'class' => 'min-h-[335px]'],
-    ['slug' => 'paris', 'city' => 'Paris', 'country' => 'France', 'image' => app_url('/frontend/assets/images/dest-paris.jpg'), 'class' => 'min-h-[335px]'],
 ];
 
 $activeNav = 'home';
@@ -98,10 +90,15 @@ require __DIR__ . '/components/header.php';
         require __DIR__ . '/components/section-heading.php';
         ?>
 
+        <?php if ($featuredStatic === []): ?>
+            <div class="mt-10 rounded-[12px] border border-[#eee] bg-white px-4 py-6 text-center text-dt-muted" role="status">
+                <?= e(__('home.catalog_empty')) ?>
+            </div>
+        <?php else: ?>
         <div class="mt-10 grid gap-4 md:grid-cols-3">
             <?php foreach (array_slice($featuredStatic, 0, 2) as $item): ?>
                 <?php
-                $destinationImage = $item['image'];
+                $destinationImage = app_url((string) $item['image']);
                 $destinationCity = $item['city'];
                 $destinationCountry = $item['country'];
                 $destinationClass = $item['class'];
@@ -112,7 +109,7 @@ require __DIR__ . '/components/header.php';
             <div class="grid gap-4">
                 <?php foreach (array_slice($featuredStatic, 2, 3) as $item): ?>
                     <?php
-                    $destinationImage = $item['image'];
+                    $destinationImage = app_url((string) $item['image']);
                     $destinationCity = $item['city'];
                     $destinationCountry = $item['country'];
                     $destinationClass = $item['class'];
@@ -126,7 +123,7 @@ require __DIR__ . '/components/header.php';
         <div class="mt-4 grid gap-4 md:grid-cols-2">
             <?php foreach (array_slice($featuredStatic, 5, 2) as $item): ?>
                 <?php
-                $destinationImage = $item['image'];
+                $destinationImage = app_url((string) $item['image']);
                 $destinationCity = $item['city'];
                 $destinationCountry = $item['country'];
                 $destinationClass = $item['class'];
@@ -135,6 +132,7 @@ require __DIR__ . '/components/header.php';
                 ?>
             <?php endforeach; ?>
         </div>
+        <?php endif; ?>
 
         <div class="mt-12">
             <h3 class="mb-6 text-center text-[28px] font-semibold text-dt-ink"><?= e(__('home.packages_title')) ?></h3>

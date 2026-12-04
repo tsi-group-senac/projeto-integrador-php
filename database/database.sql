@@ -43,10 +43,12 @@ CREATE TABLE IF NOT EXISTS packages (
     duration_days SMALLINT UNSIGNED NOT NULL,
     price DECIMAL(10, 2) NOT NULL,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    is_featured BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     KEY idx_packages_destination_id (destination_id),
     KEY idx_packages_is_active (is_active),
+    KEY idx_packages_is_featured (is_featured),
     CONSTRAINT chk_packages_duration_days CHECK (duration_days > 0),
     CONSTRAINT chk_packages_price CHECK (price >= 0),
     CONSTRAINT fk_packages_destination

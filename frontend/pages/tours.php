@@ -6,10 +6,12 @@ require_once __DIR__ . '/../../backend/bootstrap.php';
 
 $location = trim((string) ($_GET['location'] ?? ''));
 $packages = [];
+$featured = [];
 $loadError = false;
 
 try {
     $packages = $packageService->listActive();
+    $featured = $packageService->listFeaturedForMosaic();
     if ($location !== '') {
         $needle = mb_strtolower($location);
         $packages = array_values(array_filter(
@@ -27,17 +29,6 @@ try {
     error_log('Falha ao listar tours: ' . $exception->getMessage());
     $loadError = true;
 }
-
-$featured = [
-    ['slug' => 'dubai', 'city' => 'Dubai', 'country' => 'UAE', 'image' => app_url('/frontend/assets/images/dest-dubai.jpg')],
-    ['slug' => 'bali', 'city' => 'Bali', 'country' => 'Indonesia', 'image' => app_url('/frontend/assets/images/dest-bali.jpg')],
-    ['slug' => 'sydney', 'city' => 'Sydney', 'country' => 'Australia', 'image' => app_url('/frontend/assets/images/dest-sydney.jpg')],
-    ['slug' => 'phuket', 'city' => 'Phuket', 'country' => 'Indonesia', 'image' => app_url('/frontend/assets/images/dest-phuket.jpg')],
-    ['slug' => 'shanghai', 'city' => 'Shanghai', 'country' => 'China', 'image' => app_url('/frontend/assets/images/dest-shanghai.jpg')],
-    ['slug' => 'london', 'city' => 'London', 'country' => 'UK', 'image' => app_url('/frontend/assets/images/dest-london.jpg')],
-    ['slug' => 'paris', 'city' => 'Paris', 'country' => 'France', 'image' => app_url('/frontend/assets/images/dest-paris.jpg')],
-    ['slug' => 'maldives', 'city' => 'Maldives', 'country' => 'Maldives', 'image' => app_url('/frontend/assets/images/dest-maldives.jpg')],
-];
 
 $activeNav = 'tours';
 $pageTitle = __('meta.tours_title');
@@ -67,7 +58,7 @@ require __DIR__ . '/../components/header.php';
         <div class="mt-10 grid gap-4 md:grid-cols-6">
             <?php foreach ($featured as $index => $item): ?>
                 <?php
-                $destinationImage = $item['image'];
+                $destinationImage = app_url((string) $item['image']);
                 $destinationCity = $item['city'];
                 $destinationCountry = $item['country'];
                 $destinationHref = app_url('/frontend/pages/roteiro.php?destino=' . rawurlencode($item['slug']));
