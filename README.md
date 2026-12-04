@@ -81,8 +81,8 @@ Fluxo de reserva (GIF):
 | --- | --- |
 | Linguagem | PHP 8+ (páginas server-rendered) |
 | Banco | MySQL 8 (`utf8mb4`) |
-| UI | HTML + Tailwind CDN + CSS próprio |
-| Ícones | Lucide (CDN) |
+| UI | HTML + Tailwind CSS estático (`frontend/css/tailwind.css`) + CSS próprio |
+| Ícones | Lucide local (`frontend/js/lucide.min.js`) |
 | Segurança | Sessão, CSRF, `password_hash`, escape `e()` |
 | Ambiente | XAMPP (faculdade) ou Docker (dev) |
 
