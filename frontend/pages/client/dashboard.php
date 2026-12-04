@@ -74,13 +74,22 @@ require __DIR__ . '/../../components/header.php';
                     $canCancel = $purchaseService->isFutureConfirmed($purchase);
                     ?>
                     <li class="rounded-xl border border-brand-100 bg-white p-5 shadow-sm">
-                        <div class="flex flex-wrap items-start justify-between gap-3">
-                            <div>
+                        <div class="grid items-start gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+                            <div class="min-w-0">
                                 <p class="text-sm font-semibold text-brand-600"><?= e((string) $purchase['destination_name']) ?></p>
                                 <h3 class="font-display text-xl font-bold"><?= e((string) $purchase['package_title']) ?></h3>
                                 <p class="mt-1 text-brand-900/70"><?= e((string) $purchase['package_summary']) ?></p>
+                                <p class="mt-3 text-sm font-semibold">
+                                    <?= e(__('common.days_price', [
+                                        'price' => number_format((float) $purchase['price'], 2, ',', '.'),
+                                        'days' => (string) $purchase['duration_days'],
+                                    ])) ?>
+                                </p>
+                                <?php if ((int) $purchase['package_is_active'] !== 1): ?>
+                                    <p class="mt-2 text-sm font-semibold text-amber-800"><?= e(__('client.inactive_note')) ?></p>
+                                <?php endif; ?>
                             </div>
-                            <div class="text-sm text-brand-900/70">
+                            <div class="shrink-0 text-sm text-brand-900/70 sm:text-right">
                                 <p><?= e((string) $purchase['purchased_at']) ?></p>
                                 <?php
                                 $statusKey = 'client.status_' . (string) $purchase['status'];
@@ -93,30 +102,19 @@ require __DIR__ . '/../../components/header.php';
                                 <?php if ($isCancelled): ?>
                                     <p class="mt-1 font-semibold text-dt-orange"><?= e(__('client.refund_note')) ?></p>
                                 <?php endif; ?>
-                                <?php if ((int) $purchase['package_is_active'] !== 1): ?>
-                                    <p class="font-semibold text-amber-800"><?= e(__('client.inactive_note')) ?></p>
+                                <?php if ($canCancel): ?>
+                                    <form class="mt-3 sm:inline-flex sm:justify-end" method="post" action="<?= e(app_url('/frontend/pages/client/dashboard.php')) ?>"
+                                          onsubmit="return confirm(<?= json_encode(__('client.cancel_confirm'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>);">
+                                        <input type="hidden" name="action" value="cancel">
+                                        <input type="hidden" name="purchase_id" value="<?= (int) $purchase['id'] ?>">
+                                        <input type="hidden" name="csrf_token" value="<?= e($csrfService->token()) ?>">
+                                        <button type="submit"
+                                                class="inline-flex h-9 items-center rounded-full border border-[#d0d0d0] px-4 text-sm font-medium text-dt-ink hover:border-red-500 hover:text-red-700">
+                                            <?= e(__('client.cancel_trip')) ?>
+                                        </button>
+                                    </form>
                                 <?php endif; ?>
                             </div>
-                        </div>
-                        <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
-                            <p class="text-sm font-semibold">
-                                <?= e(__('common.days_price', [
-                                    'price' => number_format((float) $purchase['price'], 2, ',', '.'),
-                                    'days' => (string) $purchase['duration_days'],
-                                ])) ?>
-                            </p>
-                            <?php if ($canCancel): ?>
-                                <form method="post" action="<?= e(app_url('/frontend/pages/client/dashboard.php')) ?>"
-                                      onsubmit="return confirm(<?= json_encode(__('client.cancel_confirm'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>);">
-                                    <input type="hidden" name="action" value="cancel">
-                                    <input type="hidden" name="purchase_id" value="<?= (int) $purchase['id'] ?>">
-                                    <input type="hidden" name="csrf_token" value="<?= e($csrfService->token()) ?>">
-                                    <button type="submit"
-                                            class="inline-flex h-9 items-center rounded-full border border-[#d0d0d0] px-4 text-sm font-medium text-dt-ink hover:border-red-500 hover:text-red-700">
-                                        <?= e(__('client.cancel_trip')) ?>
-                                    </button>
-                                </form>
-                            <?php endif; ?>
                         </div>
                     </li>
                 <?php endforeach; ?>
