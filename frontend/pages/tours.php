@@ -68,12 +68,6 @@ require __DIR__ . '/../components/header.php';
             <?php endforeach; ?>
         </div>
 
-        <div class="mt-8 flex justify-center">
-            <a class="inline-flex h-9 items-center rounded-full border border-[#d0d0d0] px-4 text-sm font-medium text-dt-ink hover:border-dt-orange hover:text-dt-orange" href="#pacotes-db">
-                <?= e(__('tours.load_more')) ?>
-            </a>
-        </div>
-
         <div id="pacotes-db" class="mt-16">
             <h2 class="mb-6 text-center text-[28px] font-semibold"><?= e(__('tours.available')) ?></h2>
             <?php if ($loadError): ?>
