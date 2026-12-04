@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 $galleryImages = [
-    app_url('/frontend/assets/images/gallery-1.png'),
-    app_url('/frontend/assets/images/gallery-2.png'),
-    app_url('/frontend/assets/images/gallery-3.png'),
-    app_url('/frontend/assets/images/gallery-4.png'),
-    app_url('/frontend/assets/images/gallery-5.png'),
-    app_url('/frontend/assets/images/gallery-6.png'),
-    app_url('/frontend/assets/images/gallery-wide.png'),
-    app_url('/frontend/assets/images/tour-7.png'),
+    app_url('/frontend/assets/images/gallery-1.webp'),
+    app_url('/frontend/assets/images/gallery-2.webp'),
+    app_url('/frontend/assets/images/gallery-3.webp'),
+    app_url('/frontend/assets/images/gallery-4.webp'),
+    app_url('/frontend/assets/images/gallery-5.webp'),
+    app_url('/frontend/assets/images/gallery-6.webp'),
+    app_url('/frontend/assets/images/gallery-wide.webp'),
+    app_url('/frontend/assets/images/tour-7.webp'),
 ];
 ?>
 <section id="gallery" class="mx-auto max-w-content px-4 py-16 lg:px-0">

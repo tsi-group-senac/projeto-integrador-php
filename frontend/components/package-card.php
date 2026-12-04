@@ -6,7 +6,7 @@ declare(strict_types=1);
 $detailUrl = app_url('/frontend/pages/package.php?id=' . (int) $package['id']);
 $image = !empty($package['image_path'])
     ? (string) $package['image_path']
-    : app_url('/frontend/assets/images/rio.jpg');
+    : app_url('/frontend/assets/images/rio.webp');
 if (str_starts_with($image, '/frontend/')) {
     $image = app_url($image);
 }

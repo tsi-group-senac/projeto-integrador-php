@@ -36,8 +36,8 @@ final class PackageService
         }
 
         $layoutClasses = [
-            'min-h-[335px]',
-            'min-h-[335px]',
+            'h-full min-h-[335px]',
+            'h-full min-h-[335px]',
             'min-h-[218px]',
             'min-h-[218px]',
             'min-h-[218px]',
