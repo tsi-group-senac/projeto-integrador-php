@@ -25,6 +25,7 @@ Banco temporário `projeto_integrador_test` criado a partir de `database/databas
 | TI-04 | Bloquear acesso administrativo | PASS |
 | TI-05 | Preservar histórico ao desativar pacote | PASS |
 | TI-06 | Calcular indicadores administrativos | PASS |
+| TI-07 | Cancelar reserva e simular reembolso | PASS |
 
 ## Smoke E2E (manual / screenshots)
 
